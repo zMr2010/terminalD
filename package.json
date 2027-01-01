@@ -1,0 +1,49 @@
+{
+  "name": "terminal-detective",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",
+    "dev:5177": "npm run dev",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4177 --strictPort",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint src server tests scripts vite.config.js",
+    "test:browser": "node scripts/playthrough.mjs",
+    "test:reasoning": "node scripts/playthrough.mjs --reasoning",
+    "check": "npm run lint && npm test && npm run build",
+    "model:check": "node scripts/check-model.mjs",
+    "model:setup": "node scripts/setup-model.mjs",
+    "setup:speech": "node scripts/setup-speech.mjs",
+    "check:speech": "node scripts/check-speech.mjs",
+    "test:dictation": "node scripts/check-dictation.mjs",
+    "test:model-browser": "node scripts/playthrough.mjs --model",
+    "test:devices": "node scripts/playthrough.mjs --devices",
+    "test:recovery": "node scripts/playthrough.mjs --recovery"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "i18next": "25.10.10",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "16.6.6",
+    "three": "0.168.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@vitejs/plugin-react": "6.1.1",
+    "eslint": "9.39.5",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.12.0",
+    "playwright": "^1.55.0",
+    "sharp": "0.34.5",
+    "vite": "8.2.2"
+  }
+}

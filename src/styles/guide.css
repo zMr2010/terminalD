@@ -1,0 +1,67 @@
+.case-hint,.cue-title,.cue-buttons,.cue-buttons button,.reopen-hint{display:flex;align-items:center;gap:7px}
+.case-hint,.reopen-hint{font-size:14px;text-align:left;line-height:1.45}
+.cue-title,.case-hint .cue-buttons{flex:none}
+.case-hint .cue-title{color:#efce92;font-size:13px;font-weight:600}
+.case-hint p{color:#fffbed;line-height:1.55;flex:1}
+.case-hint .cue-buttons button:first-child{border:1px solid #bfa0709c;background:#ebd7ac12;color:#ffe4ae;font-size:13px;font-weight:600;min-height:34px;padding:5px 10px}
+.case-hint .cue-buttons button:hover,.reopen-hint:hover{background-color:#c8b2782d;color:#fff3d1}
+.case-hint .cue-buttons .icon-btn{color:#e4d8ba;width:31px;height:34px}
+.cue-buttons .icon-btn svg{width:15px}
+.reopen-hint{gap:6px;display:inline-flex;align-self:flex-start;color:#ebcf96;font-size:13px;padding:6px}
+.hint-board.case-hint{background:linear-gradient(90deg,#0e202d9e,#0d25319c);border-left:2px solid #d5b277;gap:13px;margin:16px clamp(22px,2.2vw,45px) 0;padding:8px 8px 8px 14px}
+.reopen-hint.hint-board{margin:6px 0 0 22px}
+.hint-field{position:absolute;left:var(--padX);top:calc(max(var(--padY),env(safe-area-inset-top)) + 80px);
+background:linear-gradient(120deg,#0b1b2eeb,#112e40dd);color:#fff8ea;border-left:2px solid #ddbf82;box-shadow:0 8px 23px #101a2719}
+.case-hint.hint-field{width:min(325px,34vw);display:grid;align-items:start;grid-template-columns:1fr auto;gap:5px;padding:12px 15px}
+.case-hint.hint-field p{grid-column:1/-1}
+.case-hint.hint-field .cue-buttons{margin-top:3px}
+.hint-field .cue-buttons .icon-btn{position:absolute;right:5px;top:4px}
+.case-hint.hint-office{display:block;margin:clamp(16px,3.5dvh,38px) 0 11px;border-left:2px solid var(--light);padding:8px 8px 8px 16px;background:linear-gradient(90deg,#0d2133bd,transparent)}
+.hint-office .cue-title{margin-bottom:5px}
+.hint-office p{font-size:15px}
+.hint-office .cue-buttons{margin-top:10px;gap:8px;flex-wrap:wrap}
+.hint-office .no-guide,.hint-office .cue-guide{font-size:13px;padding:5px;min-height:33px}
+.hint-office.hints-off p,.hint-office.hints-off .cue-title{display:none}
+.hint-office.hints-off .cue-buttons{margin:0}
+.guide-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.dialog.playthrough-dialog{width:min(1240px,calc(100vw - 28px))}
+.playthrough-dialog p{color:var(--mist);font-size:14px;margin-bottom:10px}
+.playthrough-dialog video{display:block;width:100%;max-height:max(160px,calc(100dvh - 220px));background:#0e1e28}
+.demo-chapters{display:flex;gap:2px 8px;justify-content:space-between;flex-wrap:wrap;margin-top:9px}
+.demo-chapters button{font-size:14px;gap:7px;padding:4px;min-height:38px;text-align:left}
+.demo-chapters button span{font-variant-numeric:tabular-nums;color:var(--brass);font-weight:600}
+.demo-chapters button:hover{text-decoration:underline}
+@media(max-width:670px){.demo-chapters{display:grid;grid-template-columns:1fr 1fr}.demo-chapters button{justify-content:start}}
+@media(max-width:1150px){
+ .case-hint.hint-board{gap:7px;margin-top:9px;font-size:13px;padding-block:5px;padding-inline:10px 3px}
+ .hint-board .cue-title span{display:none}
+ .case-hint.hint-board .cue-buttons{gap:2px}
+ .case-hint.hint-board .cue-buttons button:first-child{padding-inline:6px;font-size:12px}
+}
+@media(max-width:900px),(max-height:615px){
+ .case-hint.hint-field{top:81px;width:min(280px,36vw);padding:9px 12px;gap:5px;font-size:13px}
+ .case-hint.hint-office{margin-top:14px}
+}
+@media(max-width:860px) and (orientation:portrait),(max-width:705px){
+ .case-hint.hint-board{margin:6px 15px 0;padding:4px 3px 4px 7px;font-size:12px}
+ .case-hint.hint-board .cue-title{display:none}
+ .hint-board .cue-buttons button:first-child{max-width:31vw;gap:1px;line-height:1.36}
+ .reopen-hint.hint-board{margin:3px 0 0 11px;padding:2px 5px}
+ .case-hint.hint-office{padding:6px 10px}
+ .hint-office p{font-size:14px}
+}
+@media(max-width:720px),(max-height:520px) and (orientation:landscape){
+ .hint-field{top:127px}
+ .case-hint.hint-field{top:124px;left:var(--padX);right:var(--padX);display:flex;gap:6px;align-items:center;max-width:455px;width:auto;padding:5px 3px 5px 10px;font-size:12px}
+ .hint-field .cue-title,.hint-field .cue-buttons svg:not(.icon-btn svg){display:none}
+ .case-hint.hint-field .cue-buttons{margin:0;gap:2px}
+ .case-hint.hint-field .cue-buttons .icon-btn{position:static}
+ .case-hint.hint-field .cue-buttons button:first-child{font-size:12px;max-width:32vw;line-height:1.3;padding:4px 7px}
+ .reopen-hint.hint-field{font-size:12px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .case-hint.hint-field,.reopen-hint.hint-field{top:60px;max-width:47vw;font-size:11px}
+ .hint-board .cue-title{display:none}
+ .case-hint.hint-board{margin:0 14px;font-size:11px;padding-block:1px}
+ .hint-board .cue-buttons button:first-child svg{display:none}
+}

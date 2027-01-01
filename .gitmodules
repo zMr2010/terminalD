@@ -1,0 +1,3 @@
+[submodule "old/Terminal-Detective"]
+	path = old/Terminal-Detective
+	url = https://github.com/James-chenyuhang987/Terminal-Detective.git
